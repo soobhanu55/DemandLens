@@ -1,4 +1,5 @@
 # Walmart Demand Forecaster: Multi-Model Time Series Pipeline
+Paper Presentation : https://drive.google.com/file/d/1taYKjKa-W8uFJMSfA9IRtXFCr2WC15t3/view?usp=sharing
 
 ## 📌 Project Overview
 This project is an end-to-end demand forecasting solution developed using the Walmart M5 dataset. It focuses on predicting sales at a granular level (item-store-day) by accounting for external factors like price changes, promotions (SNAP), and calendar events.
