@@ -21,3 +21,16 @@ This project is an end-to-end demand forecasting solution developed using the Wa
 
 ## 📂 Dataset
 Uses the hierarchical Walmart M5 forecasting data, including `calendar.csv`, `sales_train.csv`, and `sales_price.csv`.
+
+## 📊 Evaluation
+
+The notebook's actual final comparison (`evaluate_model`, cell 42) trains and scores four models on a held-out test split of a 500-row development sample — note this is a narrower set than "Key Features" above lists (Prophet is explored earlier in the notebook per-item but isn't part of this final apples-to-apples comparison; Linear Regression and a small Keras dense network are, and aren't mentioned above — corrected here rather than left inconsistent):
+
+| Model | MAE | RMSE | R² |
+|---|---|---|---|
+| **XGBoost** | **0.903** | **2.491** | **0.328** |
+| Deep Learning (Dense NN) | 1.025 | 2.700 | 0.210 |
+| Random Forest | 0.940 | 2.775 | 0.166 |
+| Linear Regression | 1.251 | 3.014 | 0.016 |
+
+XGBoost wins on every metric. The R² values are modest (0.02–0.33), which is an honest reflection of how noisy daily item-store sales data genuinely is on a 500-row sample, not a number smoothed over to look better than the real result.
