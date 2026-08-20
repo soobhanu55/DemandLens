@@ -1,10 +1,10 @@
 # Walmart Demand Forecaster: Multi-Model Time Series Pipeline
 Paper Presentation : https://drive.google.com/file/d/1taYKjKa-W8uFJMSfA9IRtXFCr2WC15t3/view?usp=sharing
 
-## 📌 Project Overview
+## Project Overview
 This project is an end-to-end demand forecasting solution developed using the Walmart M5 dataset. It focuses on predicting sales at a granular level (item-store-day) by accounting for external factors like price changes, promotions (SNAP), and calendar events.
 
-## 🚀 Key Features
+## Key Features
 * **Multi-Model Approach**: Comparison of diverse forecasting techniques including:
     * **Traditional**: ARIMA, Exponential Smoothing, and Holt-Winters.
     * **Machine Learning**: XGBoost Regressor and Random Forest.
@@ -13,13 +13,13 @@ This project is an end-to-end demand forecasting solution developed using the Wa
 * **Comprehensive EDA**: In-depth visualization of sales trends across states (CA, TX, WI) using interactive Plotly charts.
 * **External Variable Integration**: Correlates demand with calendar events and SNAP benefit cycles.
 
-## 🛠️ Technical Stack
+## Technical Stack
 * **Algorithms**: XGBoost, Random Forest, Prophet, ARIMA.
 * **Signal Processing**: PyWavelets (pywt), SciPy.
 * **Interactive Visualization**: Plotly, Seaborn.
 * **Tools**: Scikit-learn, Statsmodels.
 
-## 📂 Dataset
+## Dataset
 Uses the hierarchical Walmart M5 forecasting data, including `calendar.csv`, `sales_train.csv`, and `sales_price.csv`.
 
 ## Demo
@@ -28,7 +28,7 @@ Uses the hierarchical Walmart M5 forecasting data, including `calendar.csv`, `sa
 
 ![Terminal recording of the evaluation results](docs/demo.gif)
 
-## 📊 Evaluation
+## Evaluation
 
 The notebook's actual final comparison (`evaluate_model`, cell 42) trains and scores four models on a held-out test split of a 500-row development sample — note this is a narrower set than "Key Features" above lists (Prophet is explored earlier in the notebook per-item but isn't part of this final apples-to-apples comparison; Linear Regression and a small Keras dense network are, and aren't mentioned above — corrected here rather than left inconsistent):
 
