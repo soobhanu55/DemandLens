@@ -1,7 +1,7 @@
 """Do neural networks beat simple rules for daily store/item sales 90 days ahead?
 
-Same task and four architectures as the former ForecastNet notebook (last 30 days in, one value 90 days later out),
-re-run in PyTorch with a split by time. The notebook split overlapping windows at random, so near-copies of
+Four architectures, last 30 days in, one value 90 days later out, tested with a split by time.
+An earlier notebook version split overlapping windows at random, so near-copies of
 validation rows were in training, and it scored the LSTM with the CNN's predictions.
 
 Data: train.csv (date, store, item, sales) from https://www.kaggle.com/c/demand-forecasting-kernels-only

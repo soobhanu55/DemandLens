@@ -59,11 +59,11 @@ XGBoost wins on every metric. The R² values are modest (0.02–0.33), which is 
 
 **Copying last year's value beats every model.** A likely reason is that 30 days of history cannot show a yearly pattern, so better inputs matter more here than a bigger network. The four networks are too close to rank: their seed ranges overlap.
 
-This replaces the former ForecastNet repo, whose notebook had three problems:
+An earlier notebook version of this study had three problems, all fixed here:
 
 - It split overlapping windows at random, so near-copies of validation rows were in the training data. Its best validation RMSE (18.67) is not comparable with the table above.
 - It scored the LSTM with the CNN's predictions.
-- It had no simple baseline, and its README named the wrong Kaggle dataset. The data is from the [Store Item Demand Forecasting Challenge](https://www.kaggle.com/c/demand-forecasting-kernels-only).
+- It had no simple baseline and named the wrong Kaggle dataset. The data is from the [Store Item Demand Forecasting Challenge](https://www.kaggle.com/c/demand-forecasting-kernels-only).
 
 ```bash
 pip install numpy pandas torch xgboost
