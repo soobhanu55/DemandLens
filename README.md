@@ -40,3 +40,32 @@ The notebook's actual final comparison (`evaluate_model`, cell 42) trains and sc
 | Linear Regression | 1.251 | 3.014 | 0.016 |
 
 XGBoost wins on every metric. The R² values are modest (0.02–0.33), which is an honest reflection of how noisy daily item-store sales data genuinely is on a 500-row sample, not a number smoothed over to look better than the real result.
+
+
+## Second study: neural networks for a 90-day forecast
+
+`deep_models.py` asks whether neural networks beat simple rules when forecasting daily sales 90 days ahead (10 stores x 50 items, 2013 to 2017). Each model sees the last 30 days. Training uses only sales up to 2 July 2017; the test covers October to December 2017, 46,000 forecasts.
+
+| Model | Test RMSE | Spread over 3 seeds |
+|---|---|---|
+| **Same weekday, 52 weeks earlier (no model)** | **10.90** | - |
+| CNN | 14.38 | 13.64 to 15.11 |
+| CNN-LSTM | 14.46 | 13.95 to 15.28 |
+| MLP | 14.49 | 14.19 to 14.90 |
+| XGBoost | 14.97 | 14.97 to 14.98 |
+| LSTM | 15.12 | 14.03 to 16.15 |
+| Same weekday, 13 weeks earlier (no model) | 19.63 | - |
+| Mean of the last 28 days (no model) | 19.88 | - |
+
+**Copying last year's value beats every model.** A likely reason is that 30 days of history cannot show a yearly pattern, so better inputs matter more here than a bigger network. The four networks are too close to rank: their seed ranges overlap.
+
+This replaces the former ForecastNet repo, whose notebook had three problems:
+
+- It split overlapping windows at random, so near-copies of validation rows were in the training data. Its best validation RMSE (18.67) is not comparable with the table above.
+- It scored the LSTM with the CNN's predictions.
+- It had no simple baseline, and its README named the wrong Kaggle dataset. The data is from the [Store Item Demand Forecasting Challenge](https://www.kaggle.com/c/demand-forecasting-kernels-only).
+
+```bash
+pip install numpy pandas torch xgboost
+python deep_models.py path/to/train.csv   # about 1 minute on a laptop GPU
+```
